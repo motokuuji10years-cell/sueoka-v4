@@ -12,6 +12,16 @@ description: 海外の反応（アニメ・ゲーム系）のショート動画�
   動画生成ツールを呼ぶときも `voiceover: "off_user_declined"` にし、`narration` は渡さない。
 - 台本は「VOICEVOX にそのまま貼れる形」で出す：1行＝1ブロック、読み間違えやすい語はひらがな／カタカナに直す。
 - 動画の概要欄に必ずクレジットを入れる：`VOICEVOX:<キャラ名>`（例：`VOICEVOX:ずんだもん`）。
+- 標準の配役：ナレーション＝ずんだもん ノーマル（speaker 3）、海外コメント＝四国めたん ノーマル（speaker 2）、話す速さ 1.15。
+
+### この作業環境で VOICEVOX を動かす手順
+```bash
+sudo dockerd > /tmp/dockerd.log 2>&1 &          # docker が止まっているとき
+docker pull voicevox/voicevox_engine:cpu-latest
+docker run -d --rm --name vv -p 50021:50021 voicevox/voicevox_engine:cpu-latest
+# POST /audio_query?speaker=ID&text=... → POST /synthesis?speaker=ID で wav を作る
+```
+書き出す前に `audio_query` の `kana` を見て、読み間違いがないか確かめる。
 
 ## 素材のルール
 
